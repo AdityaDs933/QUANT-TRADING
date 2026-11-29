@@ -85,19 +85,28 @@ QUANT PROJECT/
 
 ## 🚀 Quickstart & Setup
 
-*(Will be continuously populated as Day 1 through Day 14 are executed)*
-
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/quant-trading-ml.git
-cd quant-trading-ml
-
-# Create and activate virtual environment
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+git clone https://github.com/AdityaDs933/QUANT-TRADING.git
+cd QUANT-TRADING
 
 # Install dependencies
 pip install -r requirements.txt
+
+# 1. Download & cache real + synthetic market data
+python scripts/download_market_data.py
+
+# 2. Preprocess & run stationarity audit
+python scripts/run_preprocessing.py
+
+# 3. Build 31 alpha factors & Triple-Barrier targets
+python scripts/build_features.py
+
+# 4. Run end-to-end ML pipeline, HMM regimes, backtest & tear sheets
+python main.py
+
+# 5. Run full unit test suite (33 tests)
+pytest -v
 ```
 
 ---
