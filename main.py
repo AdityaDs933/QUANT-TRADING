@@ -203,4 +203,15 @@ def run_pipeline(primary_asset: str = "AAPL") -> None:
 
 
 if __name__ == "__main__":
-    run_pipeline("AAPL")
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run Quantitative Trading ML Pipeline")
+    parser.add_argument(
+        "--asset",
+        type=str,
+        default="AAPL",
+        choices=["AAPL", "MSFT", "NVDA", "QQQ"],
+        help="Target equity symbol to run the pipeline on (default: AAPL)",
+    )
+    args = parser.parse_args()
+    run_pipeline(args.asset)
